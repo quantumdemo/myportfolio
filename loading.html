@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Loading Portfolio</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;display=swap" rel="stylesheet" />
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                    },
+                    fontFamily: {
+                        display: ["Inter"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px"
+                    },
+                },
+            },
+        };
+    </script>
+    <style>
+        .spinner {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            padding: 6px;
+            background:
+                conic-gradient(from 180deg at 50% 50%, rgba(19, 127, 236, 0) 0deg, #137fec 360deg)
+                    center/100% 100% content-box;
+            animation: spinner-d3o7tq 1s infinite linear;
+        }
+        .spinner::before {
+            content: "";
+            display: block;
+            border-radius: 50%;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(
+                    farthest-side,
+                    #137fec 94%,
+                    #0000
+                ) top/9px 9px no-repeat,
+                conic-gradient(from -45deg at 50% 50%, #0000 0deg, #0000 90deg, #137fec 91deg, #137fec 180deg, #0000 181deg, #0000 270deg, #137fec 271deg, #137fec 360deg);
+            -webkit-mask: radial-gradient(
+                farthest-side,
+                #0000 calc(100% - 9px),
+                #000 0
+            );
+            mask: radial-gradient(
+                farthest-side,
+                #0000 calc(100% - 9px),
+                #000 0
+            );
+        }
+        .dark .spinner::before {
+            background-color: #101922;
+        }
+        .light .spinner::before {
+            background-color: #f6f7f8;
+        }
+        @keyframes spinner-d3o7tq {
+            to {
+                transform: rotate(1turn);
+            }
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark">
+    <div class="flex h-screen w-full items-center justify-center">
+        <div class="flex flex-col items-center justify-center gap-6">
+            <div class="spinner"></div>
+            <div class="text-center">
+                <h1 class="text-lg font-semibold text-background-dark dark:text-background-light">
+                    Analyzing Data...
+                </h1>
+                <p class="mt-1 text-sm text-background-dark/60 dark:text-background-light/60">
+                    Please wait while we prepare your portfolio.
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

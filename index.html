@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Afeez Alimi - Data Analyst</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="css/styles.css" rel="stylesheet" />
+    <script>
+        // Preload critical resources
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set loading="lazy" for all images except the hero image
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                // Skip the hero image (first image in #about section)
+                if (!img.closest('#about')) {
+                    img.loading = 'lazy';
+                }
+            });
+        });
+        
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#137fec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "card-light": "#ffffff",
+                        "card-dark": "#1e293b"
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        md: "0.75rem",
+                        lg: "1rem",
+                        xl: "1.25rem",
+                        "2xl": "1.5rem",
+                        "3xl": "2rem",
+                        full: "9999px"
+                    },
+                },
+            },
+        };
+    </script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css" rel="stylesheet" />
+    <style>
+        /* Preloader styles */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #f6f7f8;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease-out;
+        }
+        
+        .dark #preloader {
+            background: #101922;
+        }
+        
+        #preloader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        #main-content {
+            opacity: 0;
+            transition: opacity 0.3s ease-in;
+        }
+        
+        #main-content.loaded {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-200">
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="flex flex-col items-center justify-center gap-6">
+            <div class="spinner"></div>
+            <div class="text-center">
+                <h1 class="text-lg font-semibold text-background-dark dark:text-background-light">
+                    Analyzing Data...
+                </h1>
+                <p class="mt-1 text-sm text-background-dark/60 dark:text-background-light/60">
+                    Please wait while we prepare Afeez Alimi portfolio.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main content (initially hidden) -->
+    <div id="main-content">
+        <div class="fixed top-0 left-0 w-full h-1 z-50">
+            <div class="h-full bg-gradient-to-r from-primary to-sky-500" id="scroll-progress-bar"></div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="fixed inset-0 bg-background-light dark:bg-background-dark z-50 transform -translate-x-full transition-transform duration-300 ease-in-out md:hidden" id="mobile-menu">
+            <div class="flex justify-between items-center p-4 border-b border-slate-200 dark:border-slate-800">
+                <h2 class="text-lg font-bold text-slate-900 dark:text-white">Afeez Alimi</h2>
+                <button class="p-2" id="close-menu-btn">
+                    <span class="material-symbols-outlined text-slate-900 dark:text-white">close</span>
+                </button>
+            </div>
+            <div class="flex flex-col h-full overflow-y-auto">
+                <nav class="flex-grow p-4 space-y-2">
+                    <a class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#about">
+                        <span class="material-symbols-outlined">person</span>
+                        <span>About</span>
+                    </a>
+                    <a class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#skills">
+                        <span class="material-symbols-outlined">code</span>
+                        <span>Skills</span>
+                    </a>
+                    <a class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#experience">
+                        <span class="material-symbols-outlined">work</span>
+                        <span>Experience</span>
+                    </a>
+                    <a class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#education">
+                        <span class="material-symbols-outlined">school</span>
+                        <span>Education</span>
+                    </a>
+                    <a class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#certifications">
+                        <span class="material-symbols-outlined">workspace_premium</span>
+                        <span>Certifications</span>
+                    </a>
+                    <a class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#projects">
+                        <span class="material-symbols-outlined">folder</span>
+                        <span>Projects</span>
+                    </a>
+                    <a class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#testimonials">
+                        <span class="material-symbols-outlined">reviews</span>
+                        <span>Testimonials</span>
+                    </a>
+                    <a class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#leadership">
+                        <span class="material-symbols-outlined">groups</span>
+                        <span>Leadership</span>
+                    </a>
+                    <a class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#contact">
+                        <span class="material-symbols-outlined">mail</span>
+                        <span>Contact</span>
+                    </a>
+                    <a class="flex items-center gap-3 py-3 px-4 rounded-xl hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors" href="#resume">
+                        <span class="material-symbols-outlined">description</span>
+                        <span>Resume</span>
+                    </a>
+                </nav>
+                <div class="p-4 border-t border-slate-200 dark:border-slate-800 mt-auto">
+                    <div class="flex justify-center items-center space-x-4 mb-4">
+                        <a class="text-slate-400 hover:text-primary transition-colors hover:scale-110" href="mailto:afeezolalekanalimi@gmail.com">
+                            <svg class="w-6 h-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                <polyline points="22,6 12,13 2,6"></polyline>
+                            </svg>
+                        </a>
+                        <a class="text-slate-400 hover:text-primary transition-colors hover:scale-110" href="https://ng.linkedin.com/in/afeezolalekan23" rel="noopener noreferrer" target="_blank">
+                            <svg class="w-6 h-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                                <rect height="12" width="4" x="2" y="9"></rect>
+                                <circle cx="4" cy="4" r="2"></circle>
+                            </svg>
+                        </a>
+                        <a class="text-slate-400 hover:text-primary transition-colors hover:scale-110" href="https://github.com/quantumdemo" rel="noopener noreferrer" target="_blank">
+                            <svg class="w-6 h-6" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex">
+            <!-- Desktop Navigation - Fixed at top for modern look -->
+            <nav class="hidden md:flex fixed top-0 left-0 right-0 z-40 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 py-3 px-8">
+                <div class="flex items-center justify-between w-full max-w-7xl mx-auto">
+                    <div class="flex items-center gap-3">
+                        <img alt="Afeez Alimi" id="portfolio-img1" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/30" src="/myportfolio/images/AFEEZ ALIMI PASSPORT.jpg" />
+                        <div>
+                            <h2 class="font-bold text-slate-900 dark:text-white">Afeez Alimi</h2>
+                            <p class="text-xs text-slate-600 dark:text-slate-400">Data Analyst | Web Developer</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-1">
+                        <a class="px-4 py-2 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 text-slate-700 dark:text-slate-300 font-medium transition-colors" href="#about">About</a>
+                        <a class="px-4 py-2 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 text-slate-700 dark:text-slate-300 font-medium transition-colors" href="#skills">Skills</a>
+                        <a class="px-4 py-2 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 text-slate-700 dark:text-slate-300 font-medium transition-colors" href="#experience">Experience</a>
+                        <a class="px-4 py-2 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 text-slate-700 dark:text-slate-300 font-medium transition-colors" href="#projects">Projects</a>
+                        <a class="px-4 py-2 rounded-lg hover:bg-primary/10 dark:hover:bg-primary/20 text-slate-700 dark:text-slate-300 font-medium transition-colors" href="#contact">Contact</a>
+                        <a class="px-4 py-2 rounded-lg bg-gradient-to-r from-primary to-sky-500 text-white font-medium transition-all hover:shadow-lg" href="#resume">Resume</a>
+                    </div>
+                </div>
+            </nav>
+            
+            <main class="flex-grow p-8 @container md:pt-20">
+                <!-- Mobile Header -->
+                <header class="md:hidden sticky top-0 z-40 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800 py-3 mb-6">
+                    <div class="flex items-center justify-between px-4">
+                        <div class="flex items-center gap-3">
+                            <img alt="Afeez Alimi" id="portfolio-img2" class="w-10 h-10 rounded-full object-cover ring-2 ring-primary/30" src="/myportfolio/images/AFEEZ ALIMI PASSPORT.jpg"/>
+                            <div>
+                                <h2 class="font-bold text-slate-900 dark:text-white">Afeez Alimi</h2>
+                                <p class="text-xs text-slate-600 dark:text-slate-400">Data Analyst | Web Developer</p>
+                            </div>
+                        </div>
+                        <button class="p-2" id="open-menu-btn">
+                            <span class="material-symbols-outlined text-slate-900 dark:text-white">menu</span>
+                        </button>
+                    </div>
+                </header>
+                
+                <section class="mb-16" id="about">
+                    <div class="relative min-h-[500px] flex flex-col justify-end rounded-3xl overflow-hidden p-10 bg-cover bg-center" style='background-image: linear-gradient(rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.6) 100%), url("https://lh3.googleusercontent.com/aida-public/AB6AXuDu6UalMsemQ6S8Ru2zp62HPVE_ohcgmrrx8H0S_FXfeoo7kumse7lcCAKZPIXZ6ry499VJ1LM37s9GZnG_eBjyy59bK1u-CkGhVsfTfOMzvtVDcOl7ooNsjEWvRG33h1RaI1E22nrkBAs5z_lSdtvGWQfhG6eU0LZfHyULfdkBel-VkRRrcT9h58RcpKwPL-qibNgcSWr0O6C1pRHMFG_BxKsOKv2Gh_Uyjm0TKri0yJK8GdJoICafO8fGFLpyumnuFP1C_S2L8P4");'>
+                        <div class="max-w-3xl">
+                            <h1 class="text-4xl @[480px]:text-5xl font-black tracking-tight leading-tight text-white mb-4">Hi, I'm Afeez Alimi</h1>
+                            <p class="text-base @[480px]:text-lg font-normal leading-normal text-slate-200">
+                                I'm a data analyst with a passion for uncovering insights and driving data-informed decisions. With a background in statistics, I
+                                excel at transforming complex data into actionable strategies. Let's explore how I can help your organization thrive through data.
+                            </p>
+                            <div class="mt-8 flex flex-wrap gap-4">
+                                <a href="#projects" class="px-6 py-3 bg-white text-slate-900 font-bold rounded-xl hover:bg-slate-100 transition-colors shadow-lg">View Projects</a>
+                                <a href="#contact" class="px-6 py-3 bg-transparent border-2 border-white text-white font-bold rounded-xl hover:bg-white/10 transition-colors">Get in Touch</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="mb-16" id="summary">
+                    <div class="modern-card p-8">
+                        <h2 class="text-3xl font-bold mb-4 text-slate-900 dark:text-white section-title">Professional Summary</h2>
+                        <p class="text-lg leading-relaxed text-slate-600 dark:text-slate-300 font-medium">
+                            A highly motivated data analyst with 3+ years of experience in extracting, analyzing, and interpreting large datasets to drive business growth. Proven ability to
+                            translate complex data into clear, actionable insights and recommendations. Expertise in statistical modeling, data visualization, and machine learning techniques.
+                            Seeking a challenging role where I can leverage my analytical skills and contribute to strategic decision-making.
+                        </p>
+                    </div>
+                </section>
+                
+                <section class="mb-16" id="skills">
+                    <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white section-title">Technical Skills</h2>
+                    <div class="grid grid-cols-2 @[640px]:grid-cols-3 @[1024px]:grid-cols-4 gap-6">
+                        <div class="skill-item flex flex-col items-center p-6 rounded-2xl bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800">
+                            <span class="material-symbols-outlined text-primary text-4xl mb-3">database</span>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-center">SQL</h3>
+                        </div>
+                        <div class="skill-item flex flex-col items-center p-6 rounded-2xl bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800">
+                            <span class="material-symbols-outlined text-primary text-4xl mb-3">data_object</span>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-center">Python</h3>
+                        </div>
+                        <div class="skill-item flex flex-col items-center p-6 rounded-2xl bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800">
+                            <span class="material-symbols-outlined text-primary text-4xl mb-3">analytics</span>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-center">R</h3>
+                        </div>
+                        <div class="skill-item flex flex-col items-center p-6 rounded-2xl bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800">
+                            <span class="material-symbols-outlined text-primary text-4xl mb-3">table_chart</span>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-center">Excel</h3>
+                        </div>
+                        <div class="skill-item flex flex-col items-center p-6 rounded-2xl bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800">
+                            <span class="material-symbols-outlined text-primary text-4xl mb-3">slideshow</span>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-center">PowerPoint</h3>
+                        </div>
+                        <div class="skill-item flex flex-col items-center p-6 rounded-2xl bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800">
+                            <span class="material-symbols-outlined text-primary text-4xl mb-3">monitoring</span>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-center">Tableau</h3>
+                        </div>
+                        <div class="skill-item flex flex-col items-center p-6 rounded-2xl bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800">
+                            <span class="material-symbols-outlined text-primary text-4xl mb-3">smart_toy</span>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-center">Machine Learning</h3>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="mb-16" id="experience">
+                    <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white section-title">Professional Experience</h2>
+                    <div class="modern-card p-8">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Data Processing Teacher (NYSC)</h3>
+                                <p class="text-slate-600 dark:text-slate-400 font-medium">Anglican Commercial Senior Secondary School, Ibadan, Oyo State</p>
+                                <p class="text-slate-500 dark:text-slate-500 mt-2"> April 2024 – April 2025 </p>
+                                <p class="mt-3 text-slate-600 dark:text-slate-300">
+                                   Delivered structured practical sessions in the computer laboratory, guiding students 
+                                   through hands-on use of spreadsheet formulas, data sorting, and electronic file 
+                                    management, in line with national curriculum standards. 
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Data Analyst Intern</h3>
+                                <p class="text-slate-600 dark:text-slate-400 font-medium">Ramiotech Global Resources, Ijebu-Ode, Ogun State</p>
+                                <p class="text-slate-500 dark:text-slate-500 mt-2">October 2020 – February 2021</p>
+                                <p class="mt-3 text-slate-600 dark:text-slate-300">
+                                    Analyzed market trends and consumer behavior to inform business strategy. Created automated reporting systems that reduced manual work by 15%.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section class="mb-16" id="education">
+                    <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white section-title">Education</h2>
+                    <div class="modern-card p-8">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">B.Eng. Computer Engineering (First Class Honors)</h3>
+                                <p class="text-slate-600 dark:text-slate-400 font-medium">Olabisi Onabanjo University, Ago-Iwoye, Ogun State</p>
+                                <p class="text-slate-500 dark:text-slate-500 mt-2">2015 - 2017</p>
+                                <p class="mt-3 text-slate-600 dark:text-slate-300">
+                                    Specialized in machine learning and statistical analysis. Graduated with honors and completed a thesis on predictive modeling for e-commerce.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+             
+                <section class="mb-16" id="certifications">
+                    <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white section-title">Certifications</h2>
+                    <div class="grid grid-cols-1 @[640px]:grid-cols-2 gap-6">
+                        <div class="modern-card p-6 flex items-start gap-4 cursor-pointer" data-certificate-id="1">
+                            <span class="material-symbols-outlined text-primary text-3xl">workspace_premium</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">British Airways Data Science Simulation</h3>
+                                <p class="text-slate-600 dark:text-slate-400">Forage (2024)</p>
+                            </div>
+                        </div>
+
+                        <div class="modern-card p-6 flex items-start gap-4 cursor-pointer" data-certificate-id="2">
+                            <span class="material-symbols-outlined text-primary text-3xl">workspace_premium</span>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Applied Data Science Lab</h3>
+                                <p class="text-slate-600 dark:text-slate-400">WorldQuant University  (2023)</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            
+                <section class="mb-16" id="projects">
+                    <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white section-title">Projects</h2>
+                    <div class="grid grid-cols-1 @[640px]:grid-cols-2 gap-8">
+                        <div class="project-card">
+                            <img alt="Project Thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8jS-I-6KVHHZYQ_bsoVkv4ZJR8GowBsn1c0Uy-cNO2fYgcWJ8Gw6KuoWNAw6c262jc9bUNm9GChpHKniNGXya_T9Jug08Qk6ord_L-satDfepktjI8wf3sVe6P1aYrlYwvXbTKNJ1JGyzrgaHC3heH5BfzSxdr7-DQlkIM0aZbeH1J868W5JkqCdxZ-B8JmbMywO7KhDxxYbESEE7NYCD4Dp8ZwrdMpN_DkpjQmfc2AvU1V3O_VCvazvUyUxHQxPSz_VLFwXBlmk" loading="lazy" />
+                            <div class="project-card-content">
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Customer Segmentation Analysis</h3>
+                                <p class="text-slate-600 dark:text-slate-400 mb-4">Developed a customer segmentation model using clustering techniques to identify key customer segments and tailor marketing strategies.</p>
+                                <button class="view-project-btn" data-project-id="1">
+                                    View Project
+                                    <span class="material-symbols-outlined text-base">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <img alt="Project Thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-Uli5O238aPkQcSMAwMUjHANH2B53bXQOx2DLhM2FXPygsVHnYShh65fBccf-ph1Yj--XLsC5fOuGeL-wPgQ5rN9E59fNxAS5AhLtddbpkf-7MPlKf7sMp-UUGeDVDPO3t27wg5ThIe2y7s81wFTAlJzSOyvz3mhbi4O90gpryqkxjz-JCAeh4xU7YZIODbP-NLXxHzGIC60yfsI4Dv7MF5AottuWNbIm6S3LhPE4iBzeIEB-SILK3DqbeXdBZHbAf87kvnAhIho" loading="lazy" />
+                            <div class="project-card-content">
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Sales Forecasting Model</h3>
+                                <p class="text-slate-600 dark:text-slate-400 mb-4">Built a sales forecasting model using time series analysis to predict future sales trends and optimize inventory management.</p>
+                                <button class="view-project-btn" data-project-id="2">
+                                    View Project
+                                    <span class="material-symbols-outlined text-base">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <img alt="Project Thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4o-8xr8TuPP4dUqHIq5zdnWAeZFqBLR-Dmb7ClqQfm5ABpLe8qmCtcelKo_3qYtKDzwWkXjSxc0xnjDh5_kDkOVbRPBE7puE6SFnsKxhDTuutyvCyn4tp-vZZwy0QU5I9VbL_SnHpp8CuKWZwpWTAU6lOmOKwh71O5RhgjC-TlBeo3aJEyLbg73OVUoVclM0bTAmfyKPKV8Wyi8bP4oSJalgD7kg6KFj3wdKpB47wzcX2sEFAqwPZwjw2bllYYXDC3WLYCyxXaMw" loading="lazy" />
+                            <div class="project-card-content">
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Market Basket Analysis</h3>
+                                <p class="text-slate-600 dark:text-slate-400 mb-4">Conducted market basket analysis to identify frequently co-purchased products, informing cross-selling and up-selling strategies.</p>
+                                <button class="view-project-btn" data-project-id="3">
+                                    View Project
+                                    <span class="material-symbols-outlined text-base">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <img alt="Project Thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLMdQA93GELHZuxAXOJYfGNAIxVYF8bSHON_XICl8C5NRkH6H0fiWfk-rBCXW5pv_HYrRUf87Cuxv-YgVnmFFEB-A2ZcwrIDrupedQWmokWpjmTs6n0nRU0fs57HouD5uPu6rWXRRwtNLMTqhYSsQP2nMXv-WkIwpdsBA5s1VXNJmKpGO8NvGtISvV61Yio2qJBfb3Uc9R7OiPJbpWlwGmTHI-X2ijEHSU4BwAnaw20HtL_D82S59QfCzUkThoLNrqepCcioeYDt4" loading="lazy" />
+                            <div class="project-card-content">
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Website Traffic Analysis</h3>
+                                <p class="text-slate-600 dark:text-slate-400 mb-4">Analyzed website traffic data to identify user behavior patterns and optimize website design for better user engagement.</p>
+                                <button class="view-project-btn" data-project-id="4">
+                                    View Project
+                                    <span class="material-symbols-outlined text-base">arrow_forward</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                    </div>
+                </section>
+            
+                <section class="mb-20" id="testimonials">
+                    <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white section-title">Testimonials</h2>
+                    <div class="modern-card p-8">
+                        <div class="relative">
+                            <div class="testimonial-carousel">
+                                <div class="outline-none">
+                                    <div class="testimonial-card">
+                                        <img alt="John Doe" class="testimonial-avatar" src="https://lh3.googleusercontent.com/a-/ALV-UjV_4k0YqYJO4XGk_Jq7Z2J7Zz6uL_q9J6I_qg-uY1fU0w=s96-c" loading="lazy" />
+                                        <p class="testimonial-text">"Afeez's analytical skills are exceptional. He has a unique ability to turn raw data into compelling stories that drive strategic decisions. A true asset to any team."</p>
+                                        <h3 class="testimonial-author">John Doe</h3>
+                                        <p class="testimonial-position">CEO, Acme Corporation</p>
+                                    </div>
+                                </div>
+                                <div class="outline-none">
+                                    <div class="testimonial-card">
+                                        <img alt="Jane Smith" class="testimonial-avatar" src="https://lh3.googleusercontent.com/a-/ALV-UjXqT1S1o_G8qX7s4w-dJz_yQdJ-Qz3uL9k1oP-yB6dZsw=s96-c" loading="lazy" />
+                                        <p class="testimonial-text">"Working with Afeez was a game-changer for our marketing campaigns. His insights helped us optimize our spend and achieve a 20% increase in conversion rates."</p>
+                                        <h3 class="testimonial-author">Jane Smith</h3>
+                                        <p class="testimonial-position">Marketing Director, Beta Solutions</p>
+                                    </div>
+                                </div>
+                                <div class="outline-none">
+                                    <div class="testimonial-card">
+                                        <img alt="Samuel Green" class="testimonial-avatar" src="https://lh3.googleusercontent.com/a-/ALV-UjW-1oY8d-B9q2_I3J_4d8aL-s-q8oN8_X-z9V-P7k_g=s96-c" loading="lazy" />
+                                        <p class="testimonial-text">"Afeez is not just a data analyst; He's also a website developer. His proactive approach and dedication to delivering projects is top notch."</p>
+                                        <h3 class="testimonial-author">Samuel Green</h3>
+                                        <p class="testimonial-position">Product Manager, Innovate Inc.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="mb-16" id="leadership">
+                    <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white section-title">Leadership &amp; Volunteering</h2>
+                    <div class="modern-card p-8">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Academic Director</h3>
+                                <p class="text-slate-600 dark:text-slate-400 font-medium">Non-profit Organization</p>
+                                <p class="text-slate-500 dark:text-slate-500 mt-2">2021 - 2022</p>
+                                <p class="mt-3 text-slate-600 dark:text-slate-300">
+                                    I organized inter-faculty knowledge sharing programs. Helped increase program efficiency by 30%.
+                                </p>
+                            </div>
+                            <div class="timeline-item">
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white">Data Analyst Mentor</h3>
+                                <p class="text-slate-600 dark:text-slate-400 font-medium">Online Platforms &amp; Workshops</p>
+                                <p class="text-slate-500 dark:text-slate-500 mt-2">2023 - Present</p>
+                                <p class="mt-3 text-slate-600 dark:text-slate-300">
+                                    Mentored aspiring data scientists through online platforms and workshops. Helped over 100 students transition into data science careers.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="mb-16" id="contact">
+                    <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white section-title">Contact</h2>
+                    <div class="modern-card p-8">
+                        <div class="grid grid-cols-1 @[480px]:grid-cols-2 gap-6">
+                            <div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800">
+                                <span class="material-symbols-outlined text-primary text-3xl">mail</span>
+                                <a id="contact-id-link" href="mailto:afeezolalekanalimi@gmail.com"><h3 class="font-semibold text-slate-900 dark:text-white truncate">Mail</h3></a>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800">
+                                <span class="material-symbols-outlined text-primary text-3xl">link</span>
+                                <a id="contact-id-link" href="https://ng.linkedin.com/in/afeezolalekan23"><h3 class="font-semibold text-slate-900 dark:text-white truncate">Linkedin</h3></a>
+                            </div>
+                            <div class="flex items-center gap-4 p-4 rounded-xl bg-white dark:bg-card-dark border border-slate-200 dark:border-slate-800">
+                                <span class="material-symbols-outlined text-primary text-3xl">code</span>
+                                <a id="contact-id-link" href="https://github.com/quantumdemo"><h3 class="font-semibold text-slate-900 dark:text-white truncate">Github</h3></a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+     
+                <section class="mb-16" id="resume">
+                    <h2 class="text-3xl font-bold mb-8 text-slate-900 dark:text-white section-title">Resume</h2>
+                    <div class="modern-card p-8">
+                        <div class="flex flex-col gap-4">
+                            <a class="px-6 py-3 bg-gradient-to-r from-primary to-sky-500 text-white font-bold rounded-xl hover:shadow-lg" style="text-decoration: none;" href="ALIMI AFEEZ OLALEKAN CV.pdf" target="_blank" download="Afeez Alimi CV">Download Resume</a>
+                        </div>
+                    </div>
+                </section>
+            
+               <!--<section class="mt-16 text-center" id="resume">
+                <div class="modern-card p-12">
+                    <h2 class="text-3xl font-bold mb-4 text-slate-900 dark:text-white">Ready to unlock your data's potential?</h2>
+                    <p class="text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-8 text-lg">Let's connect and discuss how my expertise can drive your business forward. I'm excited to learn about your challenges and explore opportunities for collaboration.</p>
+                    <a class="inline-flex items-center justify-center gap-2 px-8 py-4 font-bold text-white transition-all bg-gradient-to-r from-primary to-sky-500 rounded-xl hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 dark:focus:ring-offset-background-dark" href="#">
+                        <span class="material-symbols-outlined">download</span>
+                        Download Resume
+                    </a>
+                </div>
+               </section>-->
+            
+                <!-- Modern Footer -->
+                <footer class="footer">
+                      <div class="copyright">
+                            <p>&copy; 2025. All Rights Reserved.</p>
+                      </div>
+                      <br>
+                </footer>
+            
+                <!-- Certificate Modal 1 -->
+                <div id="certificate-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 overflow-y-auto">
+                    <div class="bg-background-light dark:bg-background-dark rounded-xl shadow-2xl max-w-2xl w-full my-8 flex flex-col relative">
+                        <button id="close-certificate-modal" class="absolute top-4 right-4 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full p-1 transition-colors">
+                            <span class="material-symbols-outlined">
+                                close
+                            </span>
+                        </button>
+                        <div class="aspect-w-16 aspect-h-9">
+                            <img id="certificate-modal-image" alt="Certificate Image" class="object-cover rounded-t-xl" src="" />
+                        </div>
+                        <div class="p-6 sm:p-8">
+                            <h1 id="certificate-modal-title" class="text-2xl font-bold text-gray-900 dark:text-white leading-tight">Certificate Title</h1>
+                            <div class="mt-6 space-y-4">
+                                <div class="flex items-start">
+                                    <p class="w-1/3 text-sm text-gray-500 dark:text-gray-400">Issuing Organization</p>
+                                    <p id="certificate-modal-organization" class="w-2/3 text-sm font-medium text-gray-800 dark:text-gray-200"></p>
+                                </div>
+                                <div class="border-t border-gray-200 dark:border-gray-700"></div>
+                                <div class="flex items-start">
+                                    <p class="w-1/3 text-sm text-gray-500 dark:text-gray-400">Date of Issue</p>
+                                    <p id="certificate-modal-date" class="w-2/3 text-sm font-medium text-gray-800 dark:text-gray-200"></p>
+                                </div>
+                                <div class="border-t border-gray-200 dark:border-gray-700"></div>
+                                <div class="flex items-center">
+                                    <p class="w-1/3 text-sm text-gray-500 dark:text-gray-400">Verification Link</p>
+                                    <a id="certificate-modal-link" class="w-2/3 text-sm font-medium text-primary hover:underline flex items-center gap-1" href="#" target="_blank">
+                                        <span>View Certificate</span>
+                                        <span class="material-symbols-outlined text-base">open_in_new</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Project Modal -->
+                <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4 overflow-y-auto">
+                    <div class="bg-background-light dark:bg-background-dark rounded-xl shadow-2xl max-w-4xl w-full my-8 flex flex-col relative">
+                        <button id="close-project-modal" class="absolute top-4 right-4 text-gray-500 dark:text-gray-400 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full p-1 transition-colors">
+                            <span class="material-symbols-outlined">
+                                close
+                            </span>
+                        </button>
+                        <div class="aspect-w-16 aspect-h-9">
+                            <img id="project-modal-image" alt="Project Image" class="object-cover rounded-t-xl" src="" />
+                        </div>
+                        <div class="p-6 sm:p-8">
+                            <h1 id="project-modal-title" class="text-2xl font-bold text-gray-900 dark:text-white leading-tight">Project Title</h1>
+                            <div class="mt-4 flex flex-wrap gap-2" id="project-modal-tech">
+                                <!-- Technologies will be populated by JavaScript -->
+                            </div>
+                            <p id="project-modal-description" class="mt-6 text-gray-600 dark:text-gray-300 leading-relaxed">
+                                Project description will be populated by JavaScript.
+                            </p>
+                            <div class="mt-8 flex flex-wrap gap-4">
+                                <a id="project-modal-demo" href="#" target="_blank" class="px-6 py-3 bg-gradient-to-r from-primary to-sky-500 text-white font-bold rounded-xl hover:shadow-lg transition-all flex items-center gap-2">
+                                    <span>View Demo</span>
+                                    <span class="material-symbols-outlined text-base">open_in_new</span>
+                                </a>
+                                <a id="project-modal-github" href="#" target="_blank" class="px-6 py-3 bg-gray-800 text-white font-bold rounded-xl hover:bg-gray-700 transition-all flex items-center gap-2">
+                                    <span>GitHub</span>
+                                    <span class="material-symbols-outlined text-base">code</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+    </div>
+    <a class="back-to-top fixed bottom-8 right-8 z-50 p-3 rounded-full bg-slate-700 text-white hover:bg-slate-600 transition-colors duration-300" href="#" id="back-to-top">
+        <span class="material-symbols-outlined">keyboard_arrow_up</span>
+    </a>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
